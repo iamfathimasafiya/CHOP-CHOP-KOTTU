@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chop Chop Kottu | Hot Off The Iron Griddle</title>
+
+  <!-- Google Fonts: Inter & Syne for Bold Street-Luxury Aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+          },
+          colors: {
+            iron: {
+              950: '#09090B',
+              900: '#121216',
+              800: '#1C1C22',
+              700: '#272730',
+            },
+            chili: {
+              500: '#FF4D1C',
+              600: '#E03B0E',
+            },
+            cheddar: {
+              400: '#FFC93C',
+              500: '#FFB703',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Anime.js CDN for Kinetic Equalizer & Micro-Choreography -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+  <!-- tsParticles Slim CDN for Live Rising Charcoal Embers -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+
+  <!-- Canvas Confetti CDN for Promo & Order Celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Tone.js CDN for Synthesized Metallic Kottu Griddle Audio -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Ambient Heat Glow Texture */
+    .griddle-bg {
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(255, 77, 28, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 75%, rgba(255, 183, 3, 0.10), transparent 40%);
+    }
+
+    /* Premium Glowing Border Hover */
+    .card-glow {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-glow:hover {
+      border-color: rgba(255, 183, 3, 0.55);
+      box-shadow: 0 20px 45px -15px rgba(255, 77, 28, 0.28);
+    }
+
+    /* Equalizer Bars for Tak-A-Tak Beat */
+    .eq-bar {
+      transition: height 0.1s ease-out, background-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 0 10px rgba(255, 77, 28, 0.35);
+    }
+
+    /* Punchy Griddle Impact Recoil */
+    @keyframes chopHitRecoil {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(0.93) rotate(-1.6deg); }
+      60% { transform: scale(1.04) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .chop-hit {
+      animation: chopHitRecoil 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Expanding Fiery Shockwave Ring on Every Chop */
+    @keyframes shockwaveExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 0.95;
+        border-width: 4px;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.8);
+        opacity: 0;
+        border-width: 1px;
+      }
+    }
+    .shockwave-ring {
+      position: fixed;
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      border: 3px solid #FFC93C;
+      box-shadow: 0 0 24px rgba(255, 77, 28, 0.75), inset 0 0 14px rgba(255, 183, 3, 0.5);
+      pointer-events: none;
+      z-index: 94;
+      animation: shockwaveExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Steel Kottu Blade Slash Streak Across Strike Point */
+    @keyframes bladeSlashFlash {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(var(--slash-angle, -35deg)) scaleX(0.15);
+      }
+      28% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(var(--slash-angle, -35deg)) scaleX(1.15);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(var(--slash-angle, -35deg)) scaleX(1.45);
+      }
+    }
+    .blade-slash {
+      position: fixed;
+      width: 150px;
+      height: 5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent 0%, #FFFFFF 35%, #FFC93C 65%, #FF4D1C 85%, transparent 100%);
+      box-shadow: 0 0 18px #FFC93C, 0 0 32px rgba(255, 77, 28, 0.85);
+      pointer-events: none;
+      z-index: 96;
+      animation: bladeSlashFlash 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* High-Combo Griddle Micro-Shake */
+    @keyframes griddleMicroShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-4px, 2px, 0); }
+      40% { transform: translate3d(4px, -3px, 0); }
+      60% { transform: translate3d(-3px, -2px, 0); }
+      80% { transform: translate3d(3px, 2px, 0); }
+    }
+    .griddle-shake {
+      animation: griddleMicroShake 0.22s ease-out;
+    }
+
+    /* Sizzle Fever Mode Neon Griddle Pulse */
+    @keyframes feverPulse {
+      0%, 100% {
+        box-shadow: 0 0 25px rgba(255, 77, 28, 0.35), 0 0 55px rgba(255, 201, 60, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 42px rgba(255, 77, 28, 0.7), 0 0 85px rgba(255, 201, 60, 0.45);
+      }
+    }
+    .fever-active {
+      animation: feverPulse 0.75s ease-in-out infinite;
+    }
+
+    /* Slow Rotating Charcoal Halo Ring */
+    @keyframes slowOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-halo {
+      animation: slowOrbit 22s linear infinite;
+    }
+
+    /* Floating Pop Words on Chop */
+    @keyframes chopWordFloat {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(0.6) rotate(-8deg);
+      }
+      40% {
+        opacity: 1;
+        transform: translate(-50%, -26px) scale(1.18) rotate(4deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -56px) scale(0.95) rotate(-3deg);
+      }
+    }
+    .chop-pop-word {
+      position: fixed;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-shadow: 0 4px 16px rgba(255, 77, 28, 0.85);
+      pointer-events: none;
+      z-index: 97;
+      animation: chopWordFloat 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Holographic Heat Shine Sweep on Menu & Bento Cards */
+    .shine-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 201, 60, 0.08) 45%, rgba(255, 77, 28, 0.16) 50%, transparent 100%);
+      transform: translateX(-160%) skewX(-18deg);
+      transition: transform 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+      pointer-events: none;
+    }
+    .shine-card:hover::after {
+      transform: translateX(260%) skewX(-18deg);
+    }
+
+    /* Smooth Magnetic Interaction for Primary CTAs */
+    .magnetic-btn {
+      will-change: transform;
+      transition: box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    /* Custom Dark Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF4D1C; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-chili-500 selection:text-white griddle-bg">
+
+  <!-- Fiery Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-[110] bg-transparent pointer-events-none">
+    <div id="scrollProgress" class="h-full w-0 bg-gradient-to-r from-chili-500 via-cheddar-400 to-chili-600 shadow-[0_0_12px_#FF4D1C]"></div>
+  </div>
+
+  <!-- Live Rising Griddle Embers Background Canvas -->
+  <div id="emberParticles" class="fixed inset-0 pointer-events-none z-[1]"></div>
+
+  <!-- Dynamic Bottom Charcoal Flame Aura (Reacts to Scroll & Chops) -->
+  <div id="bottomFlameGlow" class="fixed bottom-0 left-0 right-0 h-32 pointer-events-none z-[2] opacity-25 transition-opacity duration-300" style="background: radial-gradient(ellipse at 50% 100%, rgba(255,77,28,0.45) 0%, rgba(255,183,3,0.16) 45%, transparent 75%);"></div>
+
+  <!-- Ambient Cursor Heat Glow & Ember Core (Desktop Only) -->
+  <div id="cursorGlow" class="fixed w-72 h-72 rounded-full pointer-events-none z-[2] opacity-0 transition-opacity duration-300 blur-2xl" style="background: radial-gradient(circle, rgba(255,77,28,0.2) 0%, rgba(255,183,3,0.08) 45%, transparent 72%); transform: translate(-50%, -50%);"></div>
+  <div id="cursorDot" class="fixed w-2.5 h-2.5 rounded-full bg-cheddar-400 shadow-[0_0_14px_#FF4D1C] pointer-events-none z-[98] opacity-0 transition-opacity duration-200" style="transform: translate(-50%, -50%);"></div>
+
+  <!-- Floating Sparks & FX Layer -->
+  <div id="fxLayer" class="fixed inset-0 pointer-events-none z-[95] overflow-hidden"></div>
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="fixed inset-0 z-[120] bg-iron-950 flex flex-col items-center justify-center p-6">
+    <div class="relative flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-chili-500 to-cheddar-500 shadow-2xl shadow-chili-500/40 animate-pulse">
+      <svg class="w-12 h-12 text-iron-950" viewBox="0 0 64 64" fill="none">
+        <path d="M14 50L48 16M18 16L52 50" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <rect x="8" y="46" width="14" height="8" rx="3" transform="rotate(-45 8 46)" fill="currentColor"/>
+        <rect x="46" y="38" width="14" height="8" rx="3" transform="rotate(45 46 38)" fill="currentColor"/>
+      </svg>
+    </div>
+    <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-5">
+      CHOP CHOP <span class="text-cheddar-400">KOTTU</span>
+    </h2>
+    <p class="text-xs uppercase tracking-[0.25em] text-stone-400 mt-2">Heating up the iron plate...</p>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-iron-950/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-chili-500 to-cheddar-500 flex items-center justify-center shadow-lg shadow-chili-500/30 group-hover:rotate-6 transition-transform">
+          <i data-lucide="flame" class="w-5 h-5 text-iron-950 fill-iron-950"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
+            CHOP CHOP <span class="text-cheddar-400">KOTTU</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-semibold">Sri Lankan Iron Craft</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-300">
+        <a href="#menu" class="hover:text-cheddar-400 transition-colors">Our 5 Kottus</a>
+        <a href="#craft" class="hover:text-cheddar-400 transition-colors">The Craft</a>
+        <a href="#rhythm" class="hover:text-cheddar-400 transition-colors">Tak-A-Tak Beat</a>
+        <a href="#visit" class="hover:text-cheddar-400 transition-colors">Order &amp; Hours</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart(true)" class="magnetic-btn relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-iron-800 hover:bg-iron-700 border border-white/10 text-white font-semibold text-sm transition-all">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-cheddar-400"></i>
+          <span class="hidden sm:inline">My Box</span>
+          <span id="navCartCount" class="px-2 py-0.5 text-xs font-extrabold rounded-full bg-chili-500 text-white">0</span>
+        </button>
+        <a href="#menu" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-chili-500 to-cheddar-500 text-iron-950 font-extrabold text-sm shadow-lg shadow-chili-500/25 hover:brightness-110 transition-all">
+          Order Hot
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="top" class="relative z-10 pt-24 sm:pt-28">
+
+    <!-- HERO SECTION -->
+    <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="hero-reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-chili-500/15 border border-chili-500/35 text-cheddar-400 text-xs font-bold tracking-wide uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-chili-500 animate-ping"></span>
+            Live Iron Griddle • Freshly Chopped On Order
+          </div>
+
+          <h1 class="hero-reveal font-display text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
+            Five Icons. <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cheddar-400 via-chili-500 to-cheddar-500">
+              Pure Iron Rhythm.
+            </span>
+          </h1>
+
+          <p class="hero-reveal mt-6 text-base sm:text-lg text-stone-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            At <strong class="text-white">Chop Chop Kottu</strong>, we don't crowd the menu. We obsess over just <span class="text-cheddar-400 font-semibold">five legendary kottu bowls</span>—from molten Cheese Chicken to our heavyweight Dolphin Kottu—smashed hot with twin steel blades.
+          </p>
+
+          <div class="hero-reveal mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#menu" class="magnetic-btn w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-chili-500 to-cheddar-500 text-iron-950 font-extrabold text-base shadow-xl shadow-chili-500/30 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2.5">
+              <span>Explore The 5 Kottus</span>
+              <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+            </a>
+            <a href="#rhythm" class="magnetic-btn w-full sm:w-auto px-7 py-4 rounded-2xl bg-iron-800/90 hover:bg-iron-700 border border-white/15 text-white font-bold text-base transition-all flex items-center justify-center gap-2.5">
+              <i data-lucide="volume-2" class="w-5 h-5 text-cheddar-400"></i>
+              <span>Play Tak-A-Tak Beat</span>
+            </a>
+          </div>
+
+          <!-- Key Highlights Strip -->
+          <div class="hero-reveal mt-10 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-white"><span class="stat-counter" data-target="5" data-pad="true">00</span></p>
+              <p class="text-xs text-stone-400 mt-0.5">Perfected Recipes</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-cheddar-400"><span class="stat-counter" data-target="100">0</span>%</p>
+              <p class="text-xs text-stone-400 mt-0.5">Fresh Hot Chop</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold text-chili-500"><span class="stat-counter" data-target="14">0</span>+</p>
+              <p class="text-xs text-stone-400 mt-0.5">Roasted Spices</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Interactive Bowl Visual -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div id="heroBowlCard" onclick="triggerHeroChop(event)" class="hero-reveal tilt-card shine-card relative w-full max-w-md aspect-square rounded-[2.5rem] bg-gradient-to-br from-iron-800/90 via-iron-900 to-iron-950 border border-white/15 p-6 sm:p-8 flex flex-col items-center justify-center cursor-pointer select-none shadow-2xl">
+            <!-- Top Floating Badge -->
+            <div class="absolute top-5 left-5 z-20 px-3.5 py-1.5 rounded-full bg-iron-950/90 border border-cheddar-400/40 text-xs font-bold text-cheddar-400 flex items-center gap-1.5 backdrop-blur-md">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              Tap bowl to chop!
+            </div>
+
+            <div class="absolute top-5 right-5 z-20 px-3 py-1.5 rounded-full bg-chili-500/20 border border-chili-500/40 text-[11px] font-bold text-chili-500 backdrop-blur-md">
+              LIVE SIZZLE
+            </div>
+
+            <!-- Interactive Photographic Kottu Platter + Rising Steam + Crossed Steel Blades -->
+            <div id="heroVisualContainer" class="relative w-56 h-56 sm:w-64 sm:h-64 mt-4 flex items-center justify-center">
+              <!-- Ambient Heat Backglow -->
+              <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-chili-500/35 via-cheddar-400/20 to-transparent blur-2xl pointer-events-none"></div>
+
+              <!-- Rotating Fiery Griddle Halo -->
+              <div class="orbit-halo absolute -inset-3 rounded-full border border-dashed border-chili-500/45 pointer-events-none"></div>
+
+              <!-- Real Kottu Dish Photography Inside Matte Iron Bowl Frame -->
+              <div class="relative w-full h-full rounded-full overflow-hidden border-[5px] border-iron-700/90 shadow-[0_24px_45px_rgba(255,77,28,0.32)] bg-iron-950">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Kottu.jpg?width=900"
+                  alt="Signature Cheese Chicken Kottu"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x600/18181B/FFC93C?text=Signature+Kottu';"
+                  class="w-full h-full object-cover scale-105 contrast-110 saturate-125 brightness-95"
+                />
+                <!-- Moody Studio Vignette & Golden Cheddar Rim Light -->
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_42%,rgba(9,9,11,0.78)_100%)] pointer-events-none"></div>
+                <div class="absolute inset-0 shadow-[inset_0_0_28px_rgba(255,183,3,0.32)] rounded-full pointer-events-none"></div>
+              </div>
+
+              <!-- Translucent Animated Hot Steam & Crossed Steel Blades Overlay -->
+              <svg viewBox="0 0 260 260" class="absolute -inset-2 w-[calc(100%+1rem)] h-[calc(100%+1rem)] pointer-events-none z-10 overflow-visible">
+                <g id="heroSteam" opacity="0.75">
+                  <path class="steam-wisp" d="M90 85 Q80 55 95 30 T88 -5" fill="none" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+                  <path class="steam-wisp" d="M130 75 Q144 45 128 20 T136 -12" fill="none" stroke="#FFEDD5" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+                  <path class="steam-wisp" d="M170 88 Q182 58 168 32 T176 -2" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" opacity="0.38"/>
+                </g>
+
+                <g id="heroBlades" class="origin-center drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]">
+                  <g id="bladeLeft" style="transform-origin: 65px 205px;">
+                    <path d="M40 232 L98 174" stroke="#F4F4F5" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="22" y="226" width="28" height="12" rx="4" transform="rotate(-45 22 226)" fill="#FF4D1C"/>
+                  </g>
+                  <g id="bladeRight" style="transform-origin: 195px 205px;">
+                    <path d="M220 232 L162 174" stroke="#F4F4F5" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="214" y="208" width="28" height="12" rx="4" transform="rotate(45 214 208)" fill="#FF4D1C"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="text-center mt-4 relative z-10">
+              <p class="font-display font-bold text-lg text-white">Signature Cheese Chicken</p>
+              <p class="text-xs text-stone-400">Double cheddar melt • Extra roast gravy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU SHOWCASE SECTION (STRICTLY THE 5 ITEMS) -->
+    <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-chili-500">Focused Menu • Zero Fillers</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white mt-2">
+            Our Five <span class="text-cheddar-400">Specialties</span>
+          </h2>
+          <p class="text-stone-400 mt-2 max-w-xl text-sm sm:text-base">
+            Every bowl is chopped fresh to your spice tolerance. Select Regular or Full portion, pick your heat, and customize your gravy.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterMenu('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-chili-500 text-white shadow-md shadow-chili-500/20 transition-all">
+            All 5 Kottus
+          </button>
+          <button onclick="filterMenu('cheese', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-iron-800 text-stone-300 hover:text-white border border-white/10 transition-all">
+            Cheese Loaded
+          </button>
+          <button onclick="filterMenu('meat', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-iron-800 text-stone-300 hover:text-white border border-white/10 transition-all">
+            Chicken &amp; Dolphin
+          </button>
+          <button onclick="filterMenu('veg', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-iron-800 text-stone-300 hover:text-white border border-white/10 transition-all">
+            Pure Veg
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Card Responsive Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- THE CHOP CHOP CRAFT (BENTO FEATURE GRID) -->
+    <section id="craft" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-cheddar-400">Why Our Kottu Hits Different</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
+          Built For Real Kottu Lovers
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bento-card shine-card card-glow p-7 rounded-3xl bg-iron-900/90 border border-white/10">
+          <div class="w-12 h-12 rounded-2xl bg-chili-500/15 border border-chili-500/30 flex items-center justify-center text-chili-500 mb-5">
+            <i data-lucide="flame" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">550°F Heavy Iron Plate</h3>
+          <p class="text-sm text-stone-400 mt-2 leading-relaxed">
+            Our seasoned cast-iron griddle locks in smoky wok-hei aroma while keeping every godamba roti ribbon crisp on the edge and tender inside.
+          </p>
+        </div>
+
+        <div class="bento-card shine-card card-glow p-7 rounded-3xl bg-iron-900/90 border border-white/10">
+          <div class="w-12 h-12 rounded-2xl bg-cheddar-400/15 border border-cheddar-400/30 flex items-center justify-center text-cheddar-400 mb-5">
+            <i data-lucide="droplets" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">Real Aged Cheddar Melt</h3>
+          <p class="text-sm text-stone-400 mt-2 leading-relaxed">
+            No watery flour sauces. Our Cheese Chicken &amp; Cheese Veg Kottu get a generous pour of real molten cheddar folded straight on the iron.
+          </p>
+        </div>
+
+        <div class="bento-card shine-card card-glow p-7 rounded-3xl bg-iron-900/90 border border-white/10">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">100% Freshly Chopped</h3>
+          <p class="text-sm text-stone-400 mt-2 leading-relaxed">
+            Zero pre-cooked batches. The moment you hit order, our chefs drop fresh eggs, crisp leeks, carrots, and roast spices onto the plate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TAK-A-TAK GRIDDLE RHYTHM CHALLENGE -->
+    <section id="rhythm" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-iron-900 via-iron-800 to-iron-950 border border-cheddar-500/30 p-8 sm:p-12 text-center shadow-2xl">
+        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-chili-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-cheddar-400/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cheddar-400/15 border border-cheddar-400/30 text-cheddar-400 text-xs font-extrabold uppercase tracking-wider">
+            <i data-lucide="music" class="w-3.5 h-3.5"></i>
+            Interactive Griddle Experience
+          </span>
+
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white mt-4">
+            Feel The <span class="text-chili-500">Tak-A-Tak</span> Beat
+          </h2>
+          <p class="text-stone-300 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+            Tap the steel blades below <strong class="text-cheddar-400">8 times</strong> to cook up a beat and unlock a <strong class="text-white">10% OFF Promo Code (CHOP10)</strong> for your order box!
+          </p>
+
+          <!-- Rhythm Progress & Interactive Chop Pad -->
+          <div id="rhythmPadBox" class="mt-8 max-w-md mx-auto p-5 rounded-3xl border border-white/10 bg-iron-950/40 transition-all duration-300">
+            <!-- Live 12-Bar Stereo Iron Beat Visualizer -->
+            <div id="rhythmEqualizer" class="flex items-end justify-center gap-1.5 h-12 mb-5">
+              <span class="eq-bar w-2 h-3 rounded-full bg-chili-500/60"></span>
+              <span class="eq-bar w-2 h-5 rounded-full bg-cheddar-400/70"></span>
+              <span class="eq-bar w-2 h-4 rounded-full bg-chili-500/60"></span>
+              <span class="eq-bar w-2 h-7 rounded-full bg-cheddar-400/80"></span>
+              <span class="eq-bar w-2 h-5 rounded-full bg-chili-500/70"></span>
+              <span class="eq-bar w-2 h-8 rounded-full bg-cheddar-400/90"></span>
+              <span class="eq-bar w-2 h-6 rounded-full bg-chili-500/75"></span>
+              <span class="eq-bar w-2 h-8 rounded-full bg-cheddar-400/90"></span>
+              <span class="eq-bar w-2 h-5 rounded-full bg-chili-500/70"></span>
+              <span class="eq-bar w-2 h-6 rounded-full bg-cheddar-400/80"></span>
+              <span class="eq-bar w-2 h-4 rounded-full bg-chili-500/60"></span>
+              <span class="eq-bar w-2 h-3 rounded-full bg-cheddar-400/70"></span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-bold text-stone-400 mb-2">
+              <span id="griddleHeatLabel">Griddle Heat</span>
+              <span id="chopCounterLabel" class="text-cheddar-400">0 / 8 Chops</span>
+            </div>
+            <div class="w-full h-3 bg-iron-950 rounded-full overflow-hidden border border-white/10">
+              <div id="chopProgressBar" class="h-full w-0 bg-gradient-to-r from-chili-500 via-cheddar-400 to-amber-300 transition-all duration-150 shadow-[0_0_12px_#FF4D1C]"></div>
+            </div>
+
+            <!-- Live Combo Meter Badge -->
+            <div class="mt-3 h-7 flex items-center justify-center">
+              <span id="comboMeter" class="hidden px-3.5 py-1 rounded-full bg-chili-500/20 border border-chili-500/40 text-cheddar-400 font-display font-extrabold text-xs tracking-wider uppercase">
+                🔥 1x COMBO
+              </span>
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button id="rhythmChopBtn" onclick="playGriddleChop(event)" class="magnetic-btn w-full sm:w-auto px-8 py-5 rounded-2xl bg-gradient-to-r from-cheddar-400 to-cheddar-500 hover:brightness-110 active:scale-95 text-iron-950 font-display font-extrabold text-lg sm:text-xl shadow-xl shadow-cheddar-500/25 transition-all flex items-center justify-center gap-3">
+                <i data-lucide="utensils-crossed" class="w-6 h-6"></i>
+                <span>CHOP THE GRIDDLE!</span>
+              </button>
+
+              <button id="autoBeatBtn" onclick="toggleAutoBeat()" class="magnetic-btn w-full sm:w-auto px-6 py-5 rounded-2xl bg-iron-950/90 hover:bg-iron-800 border border-white/15 text-stone-200 font-display font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
+                <i data-lucide="music" class="w-5 h-5 text-chili-500"></i>
+                <span id="autoBeatLabel">Auto Tak-A-Tak</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="promoUnlockedBox" class="hidden mt-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-sm font-semibold max-w-md mx-auto">
+            🎉 Griddle Master! Code <span class="font-extrabold text-white bg-emerald-600/50 px-2 py-0.5 rounded">CHOP10</span> is unlocked &amp; ready to apply in your Order Box!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT & NIGHT HOURS SECTION -->
+    <section id="visit" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div class="p-8 rounded-3xl bg-iron-900/90 border border-white/10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-chili-500">Hot &amp; Late Night Ready</span>
+            <h3 class="font-display text-3xl font-extrabold text-white mt-2">Chop Chop Kottu Kitchen</h3>
+            <p class="text-stone-400 text-sm mt-3 leading-relaxed">
+              Craving late-night Cheese Chicken Kottu or a massive Dolphin Kottu with the squad? Order online for lightning-fast pickup or island-style doorstep delivery.
+            </p>
+          </div>
+
+          <div class="mt-8 space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-iron-800 text-cheddar-400">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Opening Hours</p>
+                <p class="text-xs text-stone-400 mt-0.5">Daily: 5:00 PM – 1:30 AM (Late Night Griddle)</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-iron-800 text-chili-500">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Street Kitchen Hub</p>
+                <p class="text-xs text-stone-400 mt-0.5">No. 48, High Level Road, Colombo • Takeaway &amp; Delivery</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-iron-800 text-emerald-400">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Direct Hotline / WhatsApp</p>
+                <p class="text-xs text-stone-400 mt-0.5">+94 77 000 0000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Order Guarantee Card -->
+        <div class="p-8 rounded-3xl bg-gradient-to-br from-chili-500/20 via-iron-900 to-cheddar-500/10 border border-chili-500/30 flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-chili-500 text-white text-xs font-extrabold uppercase">Only 5 Icons</span>
+            <h3 class="font-display text-3xl font-extrabold text-white mt-4">Ready To Eat Hot?</h3>
+            <p class="text-stone-300 text-sm mt-3 leading-relaxed">
+              Every order is packed in heat-lock foil boxes with extra curry gravy on the side so your kottu stays steaming hot till the last bite.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-stone-200">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cheddar-400"></i> Cheese Chicken Kottu</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cheddar-400"></i> Cheese Veg Kottu</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cheddar-400"></i> Dolphin Kottu</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cheddar-400"></i> Chicken Kottu</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cheddar-400"></i> Veg Kottu</li>
+            </ul>
+          </div>
+
+          <button onclick="toggleCart(true)" class="magnetic-btn mt-8 w-full py-4 rounded-2xl bg-white hover:bg-cheddar-400 text-iron-950 font-display font-extrabold text-base transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span>Open My Order Box</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-iron-950 py-8 text-center text-xs text-stone-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-semibold text-stone-400">© <span id="yearSpan"></span> Chop Chop Kottu. Freshly Smashed On Iron.</p>
+      <p>Cheese Chicken • Cheese Veg • Dolphin • Chicken • Veg</p>
+    </div>
+  </footer>
+
+  <!-- MOBILE FLOATING CART BUTTON -->
+  <button onclick="toggleCart(true)" class="md:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-chili-500 to-cheddar-500 text-iron-950 font-extrabold text-sm shadow-2xl shadow-chili-500/40">
+    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+    <span>Order Box (<span id="mobileCartBadge">0</span>)</span>
+  </button>
+
+  <!-- ITEM CUSTOMIZATION MODAL -->
+  <div id="customizeModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="customizeModalCard" class="bg-iron-900 border border-white/15 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all">
+      <div class="p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="modalBowlArt" class="w-16 h-16 rounded-2xl bg-iron-800 border border-white/15 overflow-hidden flex items-center justify-center shrink-0"></div>
+            <div>
+              <span id="modalBadge" class="text-[11px] font-extrabold uppercase tracking-wider text-cheddar-400"></span>
+              <h3 id="modalTitle" class="font-display text-2xl font-extrabold text-white"></h3>
+            </div>
+          </div>
+          <button onclick="closeCustomizeModal()" class="p-2 rounded-xl bg-iron-800 hover:bg-iron-700 text-stone-400 hover:text-white transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <p id="modalDesc" class="text-sm text-stone-400 mt-4"></p>
+
+        <!-- Portion Size Selector -->
+        <div class="mt-6">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-stone-300 block mb-2.5">1. Choose Portion Size</label>
+          <div class="grid grid-cols-2 gap-3" id="portionOptions"></div>
+        </div>
+
+        <!-- Spice Level Selector -->
+        <div class="mt-5">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-stone-300 block mb-2.5">2. Spice Heat Level</label>
+          <div class="grid grid-cols-3 gap-2.5" id="spiceOptions"></div>
+        </div>
+
+        <!-- Gravy Preference -->
+        <div class="mt-5">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-stone-300 block mb-2.5">3. Curry Gravy Style</label>
+          <div class="grid grid-cols-3 gap-2.5" id="gravyOptions"></div>
+        </div>
+
+        <!-- Quantity & Add CTA -->
+        <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 bg-iron-800 rounded-xl p-1.5 border border-white/10">
+            <button onclick="changeModalQty(-1)" class="w-9 h-9 rounded-lg bg-iron-700 hover:bg-iron-600 text-white font-bold flex items-center justify-center">-</button>
+            <span id="modalQty" class="w-6 text-center font-extrabold text-white">1</span>
+            <button onclick="changeModalQty(1)" class="w-9 h-9 rounded-lg bg-iron-700 hover:bg-iron-600 text-white font-bold flex items-center justify-center">+</button>
+          </div>
+
+          <button onclick="addCustomizedItemToCart()" class="magnetic-btn flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-chili-500 to-cheddar-500 text-iron-950 font-display font-extrabold text-sm sm:text-base shadow-lg shadow-chili-500/25 hover:brightness-110 transition-all">
+            Add To Box • Rs. <span id="modalAddPrice">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER ORDER CART & CHECKOUT DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-[80] hidden">
+    <!-- Backdrop -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+    <!-- Drawer Panel -->
+    <div id="cartDrawerPanel" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-iron-900 border-l border-white/15 flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="p-6 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-xl bg-chili-500/20 text-chili-500">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-white">Your Kottu Box</h3>
+            <p class="text-xs text-stone-400">Fresh off the Chop Chop griddle</p>
+          </div>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-iron-800 hover:bg-iron-700 text-stone-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Cart Items Area -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <div id="cartEmptyState" class="text-center py-16">
+          <div class="w-16 h-16 rounded-2xl bg-iron-800 border border-white/10 flex items-center justify-center mx-auto text-stone-500 mb-4">
+            <i data-lucide="utensils" class="w-7 h-7"></i>
+          </div>
+          <p class="font-display font-bold text-lg text-white">Your box is empty!</p>
+          <p class="text-xs text-stone-400 mt-1">Pick one of our 5 kottus to start heating the iron.</p>
+          <button onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-xl bg-chili-500 text-white font-bold text-xs">
+            Browse The 5 Kottus
+          </button>
+        </div>
+
+        <div id="cartItemsList" class="space-y-3"></div>
+      </div>
+
+      <!-- Checkout Summary & Customer Form -->
+      <div class="p-6 border-t border-white/10 bg-iron-950/90 space-y-4">
+        <!-- Promo Code Input -->
+        <div class="flex gap-2">
+          <input id="promoInput" type="text" placeholder="Promo code (try CHOP10)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-iron-800 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-cheddar-400 uppercase" />
+          <button onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-iron-700 hover:bg-iron-600 text-cheddar-400 font-bold text-xs transition-colors">
+            Apply
+          </button>
+        </div>
+        <p id="promoFeedback" class="text-xs hidden"></p>
+
+        <!-- Price Breakdown -->
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-400">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">Rs. 0</span>
+          </div>
+          <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-400 font-semibold">
+            <span>Discount (CHOP10 - 10%)</span>
+            <span id="cartDiscountAmt">- Rs. 0</span>
+          </div>
+          <div class="flex justify-between text-white font-display font-extrabold text-lg pt-2 border-t border-white/10">
+            <span>Total</span>
+            <span id="cartTotal" class="text-cheddar-400">Rs. 0</span>
+          </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="custName" type="text" placeholder="Your Name" class="px-3.5 py-2.5 rounded-xl bg-iron-800 border border-white/10 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-chili-500" />
+          <input id="custPhone" type="tel" placeholder="Phone (07X...)" class="px-3.5 py-2.5 rounded-xl bg-iron-800 border border-white/10 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-chili-500" />
+        </div>
+        <input id="custAddress" type="text" placeholder="Delivery Address or 'Pickup'" class="w-full px-3.5 py-2.5 rounded-xl bg-iron-800 border border-white/10 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-chili-500" />
+
+        <button onclick="placeOrder()" class="magnetic-btn w-full py-4 rounded-2xl bg-gradient-to-r from-chili-500 to-cheddar-500 text-iron-950 font-display font-extrabold text-base shadow-xl shadow-chili-500/25 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-5 h-5"></i>
+          <span>Fire Up My Order!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER RECEIPT CONFIRMATION MODAL -->
+  <div id="receiptModal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div id="receiptModalCard" class="bg-iron-900 border border-cheddar-500/40 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="flame" class="w-8 h-8"></i>
+      </div>
+      <h3 class="font-display text-2xl font-extrabold text-white">Order On The Iron!</h3>
+      <p class="text-xs text-stone-400 mt-1">Our chefs just dropped your roti onto the hot griddle.</p>
+
+      <div id="receiptSummary" class="mt-5 p-4 rounded-2xl bg-iron-950 border border-white/10 text-left text-xs text-stone-300 space-y-2 max-h-56 overflow-y-auto"></div>
+
+      <div class="mt-6 flex flex-col gap-2.5">
+        <a id="whatsappSendLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-iron-950 font-extrabold text-sm flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Send Order via WhatsApp</span>
+        </a>
+        <button onclick="closeReceiptModal()" class="w-full py-3 rounded-xl bg-iron-800 hover:bg-iron-700 text-stone-300 font-bold text-xs">
+          Back to Chop Chop Kottu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NON-BLOCKING TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[100] space-y-2 pointer-events-none"></div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /**
+     * ============================================================================
+     * CHOP CHOP KOTTU - STRICT 5-ITEM MENU DATA
+     * Only: Cheese Chicken, Cheese Veg, Dolphin, Chicken, and Veg Kottu
+     * ============================================================================
+     */
+    const KOTTU_MENU = [
+      {
+        id: 'cheese-chicken',
+        name: 'Cheese Chicken Kottu',
+        category: 'cheese',
+        badge: '👑 House Legend',
+        badgeColor: 'bg-cheddar-400/20 text-cheddar-400 border-cheddar-400/40',
+        regularPrice: 1450,
+        fullPrice: 2150,
+        spiceTag: 'Medium / Spicy',
+        description: 'Crisp godamba roti smashed with spiced roast chicken, scrambled egg, leeks, and smothered in rich molten cheddar cheese.',
+        svgType: 'cheese-chicken',
+        tagLabel: 'CHEDDAR + CHICKEN',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Kottu.jpg?width=800'
+      },
+      {
+        id: 'cheese-veg',
+        name: 'Cheese Veg Kottu',
+        category: 'cheese',
+        badge: '🧀 Creamy Veg',
+        badgeColor: 'bg-amber-400/20 text-amber-300 border-amber-400/40',
+        regularPrice: 1150,
+        fullPrice: 1700,
+        spiceTag: 'Mild / Medium',
+        description: 'Garden-fresh carrots, crunchy leeks, cabbage, and garlic-tempered roti drenched in velvety aged cheddar sauce.',
+        svgType: 'cheese-veg',
+        tagLabel: 'CHEDDAR + VEG',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kothu_Parotta.jpg?width=800'
+      },
+      {
+        id: 'dolphin-kottu',
+        name: 'Dolphin Kottu',
+        category: 'meat',
+        badge: '🔥 Heavyweight',
+        badgeColor: 'bg-chili-500/20 text-chili-500 border-chili-500/40',
+        regularPrice: 1650,
+        fullPrice: 2450,
+        spiceTag: 'Kochchi Hot',
+        description: 'Thick, flaky paratha strips chopped chunky Sri Lankan street-style with roast chicken, double egg, and dark spicy meat gravy.',
+        svgType: 'dolphin',
+        tagLabel: 'PARATHA CHUNK',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aesthetic_Koththu_Patatta.jpg?width=800'
+      },
+      {
+        id: 'chicken-kottu',
+        name: 'Chicken Kottu',
+        category: 'meat',
+        badge: '⚡ Classic OG',
+        badgeColor: 'bg-orange-500/20 text-orange-400 border-orange-500/40',
+        regularPrice: 1150,
+        fullPrice: 1750,
+        spiceTag: 'Classic Street',
+        description: 'The timeless street favorite. Rhythmically chopped roti, tender curry-glazed chicken chunks, crispy onions, and fresh chili.',
+        svgType: 'chicken',
+        tagLabel: 'ROAST CHICKEN',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kottu.jpg?width=800'
+      },
+      {
+        id: 'veg-kottu',
+        name: 'Veg Kottu',
+        category: 'veg',
+        badge: '🌿 100% Pure Veg',
+        badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
+        regularPrice: 850,
+        fullPrice: 1300,
+        spiceTag: 'Fresh & Aromatic',
+        description: 'Vibrant wok-tossed vegetables, aromatic curry leaves, roasted cumin, and flaky chopped godamba roti with spiced dhal-veg gravy.',
+        svgType: 'veg',
+        tagLabel: 'GARDEN FRESH',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Veg_Kothu_Parotta_served_in_Tamil_Nadu_(cropped).JPG?width=800'
+      }
+    ];
+
+    /**
+     * Generates dark moody food-photography frames for each of the 5 Kottu dishes
+     */
+    function getBowlSVG(itemOrType, isThumb = false) {
+      const item = typeof itemOrType === 'object'
+        ? itemOrType
+        : (KOTTU_MENU.find(i => i.svgType === itemOrType || i.id === itemOrType) || KOTTU_MENU[0]);
+
+      const fallbackText = encodeURIComponent(item.name);
+      const fallbackUrl = `https://placehold.co/600x400/18181B/FFC93C?text=${fallbackText}`;
+
+      if (isThumb) {
+        return `
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            onerror="this.onerror=null;this.src='${fallbackUrl}';"
+            class="w-full h-full object-cover contrast-110 saturate-125"
+          />
+        `;
+      }
+
+      return `
+        <div class="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden border border-white/10 bg-iron-800 shadow-[0_14px_30px_rgba(0,0,0,0.55)]">
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${fallbackUrl}';"
+            class="w-full h-full object-cover contrast-110 saturate-125 brightness-95 transition-transform duration-700 ease-out group-hover:scale-110"
+          />
+          <!-- Studio Dark Vignette & Warm Sizzle Glow -->
+          <div class="absolute inset-0 bg-gradient-to-t from-iron-950/90 via-iron-950/20 to-transparent pointer-events-none"></div>
+          <div class="absolute inset-0 shadow-[inset_0_0_24px_rgba(0,0,0,0.6)] pointer-events-none"></div>
+          <!-- Bottom Dish Label Strip -->
+          <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between pointer-events-none">
+            <span class="px-2.5 py-1 rounded-lg bg-iron-950/80 backdrop-blur-md border border-white/10 text-[10px] font-extrabold tracking-widest text-cheddar-400 uppercase">
+              ${item.tagLabel}
+            </span>
+            <span class="w-6 h-6 rounded-full bg-chili-500/90 text-white flex items-center justify-center shadow-md shadow-chili-500/40">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Application State
+    let currentFilter = 'all';
+    let cart = [];
+    let promoApplied = false;
+    let activeModalItem = null;
+    let selectedPortion = 'Regular';
+    let selectedSpice = 'Medium';
+    let selectedGravy = 'Standard';
+    let modalQuantity = 1;
+    let chopCount = 0;
+
+    // Rhythm & Fever State
+    let chopCombo = 0;
+    let comboTimeout = null;
+    let autoBeatInterval = null;
+    let autoBeatActive = false;
+    let flameResetTimer = null;
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+      renderMenu('all');
+      lucide.createIcons();
+      updateCartUI();
+
+      // Preloader exit + GSAP Entrance Animations
+      if (typeof gsap !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to('#preloader', {
+          yPercent: -100,
+          opacity: 0,
+          duration: 0.7,
+          delay: 0.35,
+          ease: 'power3.inOut',
+          onComplete: () => {
+            document.getElementById('preloader').style.display = 'none';
+
+            gsap.from('.hero-reveal', {
+              y: 40,
+              opacity: 0,
+              duration: 0.9,
+              stagger: 0.12,
+              ease: 'power3.out'
+            });
+
+            // Continuous Hero Bowl Levitation + Rising Hot Steam Animation
+            gsap.to('#heroVisualContainer', {
+              y: -10,
+              rotation: 1.2,
+              duration: 2.3,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            });
+
+            gsap.fromTo('.steam-wisp',
+              { y: 12, opacity: 0.15, scaleY: 0.85 },
+              { y: -16, opacity: 0.8, scaleY: 1.2, duration: 1.75, stagger: 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }
+            );
+
+            // Animate Hero Highlight Counters (05, 100%, 14+)
+            document.querySelectorAll('.stat-counter').forEach(el => {
+              const target = parseInt(el.dataset.target, 10);
+              const padZero = el.dataset.pad === 'true';
+              const obj = { val: 0 };
+              gsap.to(obj, {
+                val: target,
+                duration: 1.45,
+                delay: 0.25,
+                ease: 'power2.out',
+                onUpdate: () => {
+                  const rounded = Math.round(obj.val);
+                  el.textContent = padZero && rounded < 10 ? `0${rounded}` : rounded;
+                }
+              });
+            });
+          }
+        });
+
+        // Bento & Section Scroll Reveals
+        gsap.from('.bento-card', {
+          scrollTrigger: { trigger: '#craft', start: 'top 82%' },
+          y: 44,
+          scale: 0.92,
+          rotationX: 8,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.16,
+          ease: 'back.out(1.5)'
+        });
+
+        gsap.from('#rhythm > div', {
+          scrollTrigger: { trigger: '#rhythm', start: 'top 82%' },
+          y: 48,
+          scale: 0.93,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out'
+        });
+
+        gsap.from('#visit .grid > div', {
+          scrollTrigger: { trigger: '#visit', start: 'top 85%' },
+          y: 34,
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.15,
+          ease: 'back.out(1.3)'
+        });
+      } else {
+        document.getElementById('preloader').style.display = 'none';
+      }
+
+      initEmberParticles();
+      attachCardTiltEffects();
+      attachMagneticButtons();
+      initScrollChoreography();
+
+      // Ambient Cursor Heat Glow & Ember Core (Desktop Only)
+      const cursorGlow = document.getElementById('cursorGlow');
+      const cursorDot = document.getElementById('cursorDot');
+      if (cursorGlow && !window.matchMedia('(pointer: coarse)').matches && typeof gsap !== 'undefined') {
+        window.addEventListener('mousemove', (e) => {
+          cursorGlow.style.opacity = '1';
+          if (cursorDot) cursorDot.style.opacity = '0.9';
+          gsap.to(cursorGlow, {
+            left: e.clientX,
+            top: e.clientY,
+            duration: 0.35,
+            ease: 'power2.out'
+          });
+          if (cursorDot) {
+            gsap.to(cursorDot, {
+              left: e.clientX,
+              top: e.clientY,
+              duration: 0.08,
+              ease: 'power1.out'
+            });
+          }
+        }, { passive: true });
+      }
+
+      // Idle Subtle Equalizer Pulse on Griddle Pad via Anime.js
+      setInterval(() => {
+        if (autoBeatActive) return;
+        if (typeof anime !== 'undefined') {
+          anime({
+            targets: '#rhythmEqualizer .eq-bar',
+            height: () => `${Math.floor(Math.random() * 16) + 6}px`,
+            duration: 320,
+            easing: 'easeInOutSine',
+            delay: anime.stagger(25)
+          });
+        } else {
+          document.querySelectorAll('#rhythmEqualizer .eq-bar').forEach(bar => {
+            bar.style.height = `${Math.floor(Math.random() * 16) + 6}px`;
+          });
+        }
+      }, 450);
+
+      // Fiery Top Scroll Progress & Scroll-Velocity Flame Flare Listener
+      let lastScrollY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const delta = Math.abs(scrollTop - lastScrollY);
+        lastScrollY = scrollTop;
+
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        const progressEl = document.getElementById('scrollProgress');
+        if (progressEl) progressEl.style.width = `${progress}%`;
+
+        if (delta > 18) {
+          pulseBottomFlame(Math.min(0.85, 0.3 + delta / 90));
+        }
+      }, { passive: true });
+    });
+
+    /**
+     * Render Menu Grid Based on Filter
+     */
+    function renderMenu(filter = 'all') {
+      currentFilter = filter;
+      const grid = document.getElementById('menuGrid');
+      const filteredItems = filter === 'all'
+        ? KOTTU_MENU
+        : KOTTU_MENU.filter(item => item.category === filter);
+
+      grid.innerHTML = filteredItems.map(item => `
+        <div class="menu-card tilt-card shine-card card-glow group bg-iron-900/90 border border-white/10 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <!-- Top Badge & Spice Pill -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full border text-xs font-extrabold ${item.badgeColor}">
+                ${item.badge}
+              </span>
+              <span class="text-[11px] font-semibold text-stone-400">
+                ${item.spiceTag}
+              </span>
+            </div>
+
+            <!-- Custom Bowl Art -->
+            <div class="my-2 cursor-pointer" onclick="openCustomizeModal('${item.id}')">
+              ${getBowlSVG(item)}
+            </div>
+
+            <!-- Dish Title & Description -->
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-2 group-hover:text-cheddar-400 transition-colors">
+              ${item.name}
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-400 mt-2 leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+
+          <!-- Pricing & Action Buttons -->
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-stone-500 block">Starts at</span>
+              <span class="font-display text-xl font-extrabold text-cheddar-400">Rs. ${item.regularPrice.toLocaleString()}</span>
+            </div>
+
+            <button onclick="openCustomizeModal('${item.id}')" class="magnetic-btn px-5 py-3 rounded-xl bg-chili-500 hover:bg-chili-600 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-chili-500/20 transition-all">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Customize</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+      attachCardTiltEffects();
+      attachMagneticButtons();
+
+      // GSAP 3D Stagger Reveal on Menu Cards
+      if (typeof gsap !== 'undefined') {
+        gsap.from('#menuGrid .menu-card', {
+          y: 42,
+          scale: 0.92,
+          rotationX: 12,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.09,
+          ease: 'back.out(1.6)',
+          clearProps: 'transform'
+        });
+      }
+    }
+
+    function filterMenu(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-iron-800 text-stone-300 hover:text-white border border-white/10 transition-all';
+      });
+      btnEl.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-chili-500 text-white shadow-md shadow-chili-500/20 transition-all';
+      renderMenu(category);
+    }
+
+    /**
+     * ============================================================================
+     * CUSTOMIZATION MODAL LOGIC
+     * ============================================================================
+     */
+    function openCustomizeModal(itemId) {
+      activeModalItem = KOTTU_MENU.find(i => i.id === itemId);
+      if (!activeModalItem) return;
+
+      selectedPortion = 'Regular';
+      selectedSpice = 'Spicy';
+      selectedGravy = 'Extra Gravy';
+      modalQuantity = 1;
+
+      document.getElementById('modalBowlArt').innerHTML = getBowlSVG(activeModalItem, true);
+      document.getElementById('modalBadge').textContent = activeModalItem.badge;
+      document.getElementById('modalTitle').textContent = activeModalItem.name;
+      document.getElementById('modalDesc').textContent = activeModalItem.description;
+      document.getElementById('modalQty').textContent = modalQuantity;
+
+      renderModalSelectors();
+      updateModalPrice();
+
+      const modal = document.getElementById('customizeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo('#customizeModalCard',
+          { scale: 0.9, opacity: 0, y: 20 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.35, ease: 'back.out(1.6)' }
+        );
+      }
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderModalSelectors() {
+      const portions = [
+        { label: 'Regular', price: activeModalItem.regularPrice, sub: 'Single Hunger' },
+        { label: 'Full', price: activeModalItem.fullPrice, sub: 'Share / Feast' }
+      ];
+      document.getElementById('portionOptions').innerHTML = portions.map(p => `
+        <button onclick="selectPortion('${p.label}')" class="p-3 rounded-xl border text-left transition-all ${selectedPortion === p.label ? 'bg-chili-500/20 border-chili-500 text-white' : 'bg-iron-800 border-white/10 text-stone-400 hover:border-white/30'}">
+          <div class="flex items-center justify-between font-bold text-sm">
+            <span>${p.label}</span>
+            <span class="text-cheddar-400">Rs. ${p.price.toLocaleString()}</span>
+          </div>
+          <span class="text-[11px] opacity-75">${p.sub}</span>
+        </button>
+      `).join('');
+
+      const spices = ['Mild', 'Spicy', 'Kochchi Fire'];
+      document.getElementById('spiceOptions').innerHTML = spices.map(s => `
+        <button onclick="selectSpice('${s}')" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ${selectedSpice === s ? 'bg-cheddar-400 text-iron-950 border-cheddar-400' : 'bg-iron-800 border-white/10 text-stone-300 hover:border-white/30'}">
+          ${s === 'Kochchi Fire' ? '🔥 ' + s : s}
+        </button>
+      `).join('');
+
+      const gravies = ['Extra Gravy', 'Less Gravy', 'Dry Roast'];
+      document.getElementById('gravyOptions').innerHTML = gravies.map(g => `
+        <button onclick="selectGravy('${g}')" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition-all ${selectedGravy === g ? 'bg-white text-iron-950 border-white' : 'bg-iron-800 border-white/10 text-stone-300 hover:border-white/30'}">
+          ${g}
+        </button>
+      `).join('');
+    }
+
+    function selectPortion(val) { selectedPortion = val; renderModalSelectors(); updateModalPrice(); }
+    function selectSpice(val) { selectedSpice = val; renderModalSelectors(); }
+    function selectGravy(val) { selectedGravy = val; renderModalSelectors(); }
+
+    function changeModalQty(delta) {
+      modalQuantity = Math.max(1, modalQuantity + delta);
+      document.getElementById('modalQty').textContent = modalQuantity;
+      updateModalPrice();
+    }
+
+    function updateModalPrice() {
+      const unitPrice = selectedPortion === 'Full' ? activeModalItem.fullPrice : activeModalItem.regularPrice;
+      document.getElementById('modalAddPrice').textContent = (unitPrice * modalQuantity).toLocaleString();
+    }
+
+    function addCustomizedItemToCart() {
+      const unitPrice = selectedPortion === 'Full' ? activeModalItem.fullPrice : activeModalItem.regularPrice;
+      const existing = cart.find(c =>
+        c.id === activeModalItem.id &&
+        c.portion === selectedPortion &&
+        c.spice === selectedSpice &&
+        c.gravy === selectedGravy
+      );
+
+      if (existing) {
+        existing.qty += modalQuantity;
+      } else {
+        cart.push({
+          uid: Date.now() + Math.random(),
+          id: activeModalItem.id,
+          name: activeModalItem.name,
+          portion: selectedPortion,
+          spice: selectedSpice,
+          gravy: selectedGravy,
+          unitPrice: unitPrice,
+          qty: modalQuantity
+        });
+      }
+
+      closeCustomizeModal();
+      updateCartUI();
+      showToast(`Added ${modalQuantity}x ${activeModalItem.name} (${selectedPortion}) to your box!`);
+
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo('#navCartCount',
+          { scale: 1.8 },
+          { scale: 1, duration: 0.48, ease: 'elastic.out(1, 0.4)' }
+        );
+      }
+    }
+
+    /**
+     * ============================================================================
+     * CART & CHECKOUT SYSTEM
+     * ============================================================================
+     */
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+        updateCartUI();
+        if (typeof gsap !== 'undefined') {
+          gsap.fromTo('#cartDrawerPanel',
+            { x: '100%' },
+            { x: '0%', duration: 0.35, ease: 'power3.out' }
+          );
+        }
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function updateCartItemQty(uid, delta) {
+      const idx = cart.findIndex(item => item.uid === uid);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promoInput').value.trim().toUpperCase();
+      const feedback = document.getElementById('promoFeedback');
+      feedback.classList.remove('hidden');
+
+      if (input === 'CHOP10') {
+        promoApplied = true;
+        feedback.textContent = '✅ CHOP10 applied! 10% OFF your order.';
+        feedback.className = 'text-xs text-emerald-400 font-semibold block';
+        updateCartUI();
+      } else {
+        promoApplied = false;
+        feedback.textContent = '❌ Invalid code. Tap the Tak-A-Tak Beat 8x to unlock CHOP10!';
+        feedback.className = 'text-xs text-chili-500 font-semibold block';
+        updateCartUI();
+      }
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('navCartCount').textContent = totalItems;
+      document.getElementById('mobileCartBadge').textContent = totalItems;
+
+      const emptyState = document.getElementById('cartEmptyState');
+      const listEl = document.getElementById('cartItemsList');
+
+      if (cart.length === 0) {
+        emptyState.classList.remove('hidden');
+        listEl.innerHTML = '';
+      } else {
+        emptyState.classList.add('hidden');
+        listEl.innerHTML = cart.map(item => `
+          <div class="p-4 rounded-2xl bg-iron-800/80 border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-display font-bold text-sm text-white">${item.name}</h4>
+              <p class="text-[11px] text-stone-400 mt-0.5">${item.portion} • ${item.spice} • ${item.gravy}</p>
+              <p class="text-xs font-extrabold text-cheddar-400 mt-1">Rs. ${(item.unitPrice * item.qty).toLocaleString()}</p>
+            </div>
+            <div class="flex items-center gap-2 bg-iron-950 rounded-xl p-1 border border-white/10">
+              <button onclick="updateCartItemQty(${item.uid}, -1)" class="w-7 h-7 rounded-lg bg-iron-800 hover:bg-iron-700 text-white text-xs font-bold">-</button>
+              <span class="w-5 text-center text-xs font-extrabold text-white">${item.qty}</span>
+              <button onclick="updateCartItemQty(${item.uid}, 1)" class="w-7 h-7 rounded-lg bg-iron-800 hover:bg-iron-700 text-white text-xs font-bold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+      const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal - discount;
+
+      document.getElementById('cartSubtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+      document.getElementById('cartTotal').textContent = `Rs. ${total.toLocaleString()}`;
+
+      const discountRow = document.getElementById('cartDiscountRow');
+      if (promoApplied && discount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('cartDiscountAmt').textContent = `- Rs. ${discount.toLocaleString()}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        showToast('Add at least one kottu bowl before ordering!');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim() || 'Kottu Lover';
+      const phone = document.getElementById('custPhone').value.trim() || 'Not provided';
+      const address = document.getElementById('custAddress').value.trim() || 'Pickup at Shop';
+
+      const subtotal = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+      const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal - discount;
+
+      const orderLines = cart.map(i =>
+        `• ${i.qty}x ${i.name} (${i.portion}, ${i.spice}, ${i.gravy}) - Rs. ${(i.unitPrice * i.qty).toLocaleString()}`
+      );
+
+      document.getElementById('receiptSummary').innerHTML = `
+        <p><strong class="text-white">Customer:</strong> ${name} (${phone})</p>
+        <p><strong class="text-white">Delivery/Pickup:</strong> ${address}</p>
+        <hr class="border-white/10 my-2"/>
+        ${orderLines.map(line => `<p>${line}</p>`).join('')}
+        <hr class="border-white/10 my-2"/>
+        ${promoApplied ? `<p class="text-emerald-400">Promo CHOP10: -Rs. ${discount.toLocaleString()}</p>` : ''}
+        <p class="text-sm font-extrabold text-cheddar-400">Total: Rs. ${total.toLocaleString()}</p>
+      `;
+
+      // Build WhatsApp Message (Replace 94770000000 with your real shop WhatsApp number)
+      const waMsg = encodeURIComponent(
+        `*NEW ORDER - CHOP CHOP KOTTU* 🔥\n\n` +
+        `*Name:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}\n\n` +
+        `*Items:*\n${orderLines.join('\n')}\n\n` +
+        (promoApplied ? `*Promo CHOP10:* -Rs. ${discount.toLocaleString()}\n` : '') +
+        `*TOTAL:* Rs. ${total.toLocaleString()}`
+      );
+      document.getElementById('whatsappSendLink').href = `https://wa.me/94770000000?text=${waMsg}`;
+
+      toggleCart(false);
+      const receiptModal = document.getElementById('receiptModal');
+      receiptModal.classList.remove('hidden');
+      receiptModal.classList.add('flex');
+
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo('#receiptModalCard',
+          { scale: 0.85, opacity: 0, y: 24 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.4, ease: 'back.out(1.6)' }
+        );
+      }
+      fireSpiceConfetti();
+
+      // Clear Cart after order
+      cart = [];
+      promoApplied = false;
+      updateCartUI();
+    }
+
+    function closeReceiptModal() {
+      const receiptModal = document.getElementById('receiptModal');
+      receiptModal.classList.add('hidden');
+      receiptModal.classList.remove('flex');
+    }
+
+    /**
+     * ============================================================================
+     * TONE.JS SYNTHESIZED KOTTU IRON "TAK-A-TAK" SOUND + ANIMATIONS
+     * ============================================================================
+     */
+    let bladeSynth = null;
+    async function playMetallicBladeSound() {
+      try {
+        if (typeof Tone === 'undefined') return;
+        if (Tone.context.state !== 'running') {
+          await Tone.start();
+        }
+        if (!bladeSynth) {
+          bladeSynth = new Tone.MetalSynth({
+            frequency: 290,
+            envelope: { attack: 0.001, decay: 0.08, release: 0.03 },
+            harmonicity: 5.1,
+            modulationIndex: 32,
+            resonance: 3800,
+            octaves: 1.5
+          }).toDestination();
+          bladeSynth.volume.value = -10;
+        }
+        const pitchShift = 260 + Math.floor(Math.random() * 140);
+        bladeSynth.frequency.value = pitchShift;
+        bladeSynth.triggerAttackRelease('32n');
+      } catch (err) {
+        // Silently ignore audio block if browser prevents autoplay
+      }
+    }
+
+    function triggerHeroChop(event) {
+      playMetallicBladeSound();
+      const card = document.getElementById('heroBowlCard');
+      card.classList.remove('chop-hit');
+      void card.offsetWidth;
+      card.classList.add('chop-hit');
+
+      // Animate crossed steel blades chopping inward with GSAP
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo('#bladeLeft', { rotation: -28, y: -15 }, { rotation: 0, y: 0, duration: 0.22, ease: 'back.out(2.4)' });
+        gsap.fromTo('#bladeRight', { rotation: 28, y: -15 }, { rotation: 0, y: 0, duration: 0.22, ease: 'back.out(2.4)' });
+        gsap.fromTo('#heroVisualContainer', { scale: 0.94 }, { scale: 1, duration: 0.4, ease: 'elastic.out(1.2, 0.4)' });
+      }
+
+      const rect = card.getBoundingClientRect();
+      const cx = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+      const cy = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+      spawnChopFX(cx, cy, true);
+      pulseBottomFlame(0.85);
+    }
+
+    function playGriddleChop(event, isAuto = false) {
+      playMetallicBladeSound();
+
+      const btn = document.getElementById('rhythmChopBtn');
+      const padBox = document.getElementById('rhythmPadBox');
+      btn.classList.remove('chop-hit');
+      void btn.offsetWidth;
+      btn.classList.add('chop-hit');
+
+      // Update Live Combo Counter & Sizzle Fever Mode
+      chopCombo++;
+      clearTimeout(comboTimeout);
+      const comboEl = document.getElementById('comboMeter');
+      const heatLabel = document.getElementById('griddleHeatLabel');
+      const isFever = chopCombo >= 8;
+
+      if (comboEl) {
+        comboEl.classList.remove('hidden');
+        const label = chopCombo >= 12
+          ? `⚡ ${chopCombo}x KOTTU MASTER!`
+          : isFever
+            ? `🔥 ${chopCombo}x SIZZLE FEVER!`
+            : `🔥 ${chopCombo}x COMBO`;
+        comboEl.textContent = label;
+        if (typeof gsap !== 'undefined') {
+          gsap.fromTo(comboEl, { scale: 1.4 }, { scale: 1, duration: 0.26, ease: 'back.out(2.2)' });
+        }
+      }
+
+      if (padBox && isFever) {
+        padBox.classList.add('fever-active', 'border-cheddar-400/60');
+        if (heatLabel) heatLabel.innerHTML = '<span class="text-chili-500 font-extrabold">🔥 MAXIMUM FEVER HEAT</span>';
+        triggerGriddleShake(padBox);
+      }
+
+      comboTimeout = setTimeout(() => {
+        chopCombo = 0;
+        if (comboEl) comboEl.classList.add('hidden');
+        if (padBox) padBox.classList.remove('fever-active', 'border-cheddar-400/60');
+        if (heatLabel) heatLabel.textContent = 'Griddle Heat';
+      }, 2000);
+
+      // Kinetic Stereo Equalizer Wave via Anime.js (with crisp fallback)
+      const eqBars = document.querySelectorAll('#rhythmEqualizer .eq-bar');
+      if (typeof anime !== 'undefined') {
+        anime({
+          targets: '#rhythmEqualizer .eq-bar',
+          height: () => `${Math.floor(Math.random() * 34) + 10}px`,
+          backgroundColor: () => (Math.random() > 0.4 ? '#FFC93C' : '#FF4D1C'),
+          duration: 150,
+          easing: 'easeOutQuad',
+          delay: anime.stagger(12, { from: 'center' })
+        });
+      } else {
+        eqBars.forEach(bar => {
+          bar.style.height = `${Math.floor(Math.random() * 34) + 10}px`;
+          bar.style.backgroundColor = Math.random() > 0.45 ? '#FFC93C' : '#FF4D1C';
+        });
+      }
+
+      const rect = btn.getBoundingClientRect();
+      const cx = event && event.clientX ? event.clientX : rect.left + rect.width / 2 + (Math.random() * 70 - 35);
+      const cy = event && event.clientY ? event.clientY : rect.top + (Math.random() * 24 - 12);
+      spawnChopFX(cx, cy, isFever);
+      pulseBottomFlame(isFever ? 0.95 : 0.6);
+
+      if (!isAuto && chopCount < 8) {
+        chopCount++;
+        const pct = (chopCount / 8) * 100;
+        document.getElementById('chopProgressBar').style.width = `${pct}%`;
+        document.getElementById('chopCounterLabel').textContent = `${chopCount} / 8 Chops`;
+
+        if (chopCount === 8) {
+          document.getElementById('promoUnlockedBox').classList.remove('hidden');
+          document.getElementById('promoInput').value = 'CHOP10';
+          showToast('🎉 Promo code CHOP10 unlocked! 10% OFF ready in your box.');
+          fireSpiceConfetti();
+        }
+      }
+    }
+
+    // Authentic Sri Lankan "Tak-A-Tak-Tak" Griddle Jam Loop
+    function toggleAutoBeat() {
+      const btn = document.getElementById('autoBeatBtn');
+      const label = document.getElementById('autoBeatLabel');
+
+      if (autoBeatActive) {
+        autoBeatActive = false;
+        clearInterval(autoBeatInterval);
+        label.textContent = 'Auto Tak-A-Tak';
+        btn.classList.remove('border-cheddar-400', 'bg-chili-500/20', 'text-cheddar-400');
+        return;
+      }
+
+      autoBeatActive = true;
+      label.textContent = 'Stop Beat ■';
+      btn.classList.add('border-cheddar-400', 'bg-chili-500/20', 'text-cheddar-400');
+
+      const playPattern = () => {
+        if (!autoBeatActive) return;
+        const offsets = [0, 170, 310, 480, 650];
+        offsets.forEach(delay => {
+          setTimeout(() => {
+            if (autoBeatActive) playGriddleChop(null, true);
+          }, delay);
+        });
+      };
+
+      playPattern();
+      autoBeatInterval = setInterval(playPattern, 950);
+    }
+
+    // Spawn floating Sri Lankan Kottu sound words, blade slash, shockwave ring & sizzling spark dots
+    const CHOP_WORDS = ['TAK!', 'A-TAK!', 'CHOP!', 'SIZZLE!', 'HOT!', 'KOCHCHI!'];
+    function spawnChopFX(x, y, intense = false) {
+      const fxLayer = document.getElementById('fxLayer');
+      if (!fxLayer) return;
+
+      // Diagonal Steel Blade Slash Flash
+      triggerBladeSlash(x, y);
+
+      // Expanding Fiery Shockwave Ring
+      const ring = document.createElement('div');
+      ring.className = 'shockwave-ring';
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      fxLayer.appendChild(ring);
+      setTimeout(() => ring.remove(), 580);
+
+      // Floating Pop Word
+      const wordEl = document.createElement('span');
+      const word = CHOP_WORDS[Math.floor(Math.random() * CHOP_WORDS.length)];
+      wordEl.className = 'chop-pop-word text-lg sm:text-2xl text-cheddar-400';
+      wordEl.textContent = word;
+      wordEl.style.left = `${x + (Math.random() * 44 - 22)}px`;
+      wordEl.style.top = `${y - 16}px`;
+      fxLayer.appendChild(wordEl);
+      setTimeout(() => wordEl.remove(), 700);
+
+      // Sizzling Griddle Spark Particles
+      const sparkCount = intense ? 14 : 9;
+      if (typeof gsap !== 'undefined') {
+        for (let i = 0; i < sparkCount; i++) {
+          const spark = document.createElement('div');
+          spark.className = 'fixed rounded-full pointer-events-none';
+          const size = Math.random() * 5.5 + 3;
+          spark.style.width = `${size}px`;
+          spark.style.height = `${size}px`;
+          spark.style.left = `${x}px`;
+          spark.style.top = `${y}px`;
+          spark.style.backgroundColor = Math.random() > 0.38 ? '#FF4D1C' : '#FFC93C';
+          spark.style.boxShadow = '0 0 8px rgba(255, 201, 60, 0.8)';
+          fxLayer.appendChild(spark);
+
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.random() * (intense ? 110 : 78) + 25;
+          gsap.to(spark, {
+            x: Math.cos(angle) * dist,
+            y: Math.sin(angle) * dist - 26,
+            opacity: 0,
+            scale: 0.2,
+            duration: 0.5 + Math.random() * 0.24,
+            ease: 'power2.out',
+            onComplete: () => spark.remove()
+          });
+        }
+      }
+    }
+
+    // Spawn Diagonal Metallic Blade Slash Streak
+    function triggerBladeSlash(x, y) {
+      const fxLayer = document.getElementById('fxLayer');
+      if (!fxLayer) return;
+      const slash = document.createElement('div');
+      slash.className = 'blade-slash';
+      const angle = (Math.random() > 0.5 ? 1 : -1) * (25 + Math.random() * 30);
+      slash.style.setProperty('--slash-angle', `${angle}deg`);
+      slash.style.left = `${x}px`;
+      slash.style.top = `${y}px`;
+      fxLayer.appendChild(slash);
+      setTimeout(() => slash.remove(), 360);
+    }
+
+    // Punchy Griddle Micro-Shake During Fever Hits
+    function triggerGriddleShake(targetEl) {
+      if (!targetEl) return;
+      targetEl.classList.remove('griddle-shake');
+      void targetEl.offsetWidth;
+      targetEl.classList.add('griddle-shake');
+    }
+
+    // Flare Up Charcoal Bottom Aura Dynamically
+    function pulseBottomFlame(intensity = 0.75) {
+      const glow = document.getElementById('bottomFlameGlow');
+      if (!glow) return;
+      glow.style.opacity = String(intensity);
+      clearTimeout(flameResetTimer);
+      flameResetTimer = setTimeout(() => {
+        glow.style.opacity = '0.25';
+      }, 420);
+    }
+
+    // Advanced GSAP ScrollTrigger Parallax & Depth Choreography
+    function initScrollChoreography() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      if (document.getElementById('heroBowlCard')) {
+        gsap.to('#heroBowlCard', {
+          yPercent: -10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#heroBowlCard',
+            start: 'top 25%',
+            end: 'bottom top',
+            scrub: 1.1
+          }
+        });
+      }
+    }
+
+    // Firework Confetti in Chili Red & Cheddar Gold
+    function fireSpiceConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 90,
+          spread: 85,
+          origin: { y: 0.65 },
+          colors: ['#FF4D1C', '#FFC93C', '#FFB703', '#2EC4B6', '#FFFFFF']
+        });
+      }
+    }
+
+    // Interactive 3D Magnetic Hover Tilt for Kottu Cards & Hero Bowl
+    function attachCardTiltEffects() {
+      if (window.matchMedia('(pointer: coarse)').matches || typeof gsap === 'undefined') return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = 'true';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          gsap.to(card, {
+            rotateY: x * 10,
+            rotateX: -y * 10,
+            transformPerspective: 900,
+            duration: 0.28,
+            ease: 'power2.out'
+          });
+        });
+
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, {
+            rotateY: 0,
+            rotateX: 0,
+            duration: 0.5,
+            ease: 'elastic.out(1, 0.5)'
+          });
+        });
+      });
+    }
+
+    // Magnetic Pull Effect for Primary CTA Buttons
+    function attachMagneticButtons() {
+      if (window.matchMedia('(pointer: coarse)').matches || typeof gsap === 'undefined') return;
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        if (btn.dataset.magBound) return;
+        btn.dataset.magBound = 'true';
+
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - rect.left - rect.width / 2) * 0.24;
+          const dy = (e.clientY - rect.top - rect.height / 2) * 0.24;
+          gsap.to(btn, { x: dx, y: dy, duration: 0.25, ease: 'power2.out' });
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.4)' });
+        });
+      });
+    }
+
+    // Initialize tsParticles Rising Charcoal Embers
+    function initEmberParticles() {
+      try {
+        if (typeof tsParticles === 'undefined') return;
+        tsParticles.load('emberParticles', {
+          fpsLimit: 60,
+          particles: {
+            number: { value: 42, density: { enable: true, area: 900 } },
+            color: { value: ['#FF4D1C', '#FFC93C', '#FFB703'] },
+            shape: { type: 'circle' },
+            opacity: {
+              value: { min: 0.14, max: 0.72 },
+              animation: { enable: true, speed: 1.4, minimumValue: 0.08 }
+            },
+            size: { value: { min: 1.5, max: 4.5 } },
+            move: {
+              enable: true,
+              speed: { min: 0.9, max: 2.5 },
+              direction: 'top',
+              random: true,
+              straight: false,
+              outModes: { default: 'out' }
+            }
+          },
+          detectRetina: true
+        });
+      } catch (err) {
+        // Fallback gracefully if particle engine fails
+      }
+    }
+
+    /**
+     * Non-Blocking Toast Notification (Replaces alert)
+     */
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-3 rounded-2xl bg-iron-800 border border-cheddar-400/50 text-white text-xs sm:text-sm font-semibold shadow-2xl transform transition-all duration-300 translate-x-10 opacity-0';
+      toast.textContent = msg;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-10', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-x-10', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
